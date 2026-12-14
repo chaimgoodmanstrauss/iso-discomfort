@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iso-discomfort chart</title>
+<link rel="stylesheet" href="https://chaimgoodmanstrauss.com/cgs-ui.css?v=2026120811">
 <style>
   :root{
     color-scheme: light;
@@ -25,7 +26,7 @@
   *{box-sizing:border-box;}
   body{
     margin:0; background:var(--page); color:var(--text-primary);
-    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-family:var(--cgs-font);
     padding:20px 24px 32px;
   }
   h1{font-size:1.15rem; font-weight:600; margin:0 0 14px; max-width:760px; line-height:1.35;}
@@ -114,6 +115,8 @@ humidity throttles. So the faster you run and the muggier it is, the further the
 </div>
 
 <script>
+// canvas text in the kit font (--cgs-font), so a change to the kit changes it here too
+const cgsFont = () => getComputedStyle(document.documentElement).getPropertyValue('--cgs-font').trim() || 'system-ui, sans-serif';
 (function(){
   const TMIN=50, TMAX=100;     // air temp, degF
   const RHMIN=30, RHMAX=95;    // relative humidity, %
@@ -213,7 +216,7 @@ humidity throttles. So the faster you run and the muggier it is, the further the
     hctx.save();
     hctx.fillStyle = getComputedStyle(document.body).getPropertyValue('color') || '#0b0b0b';
     hctx.strokeStyle = 'rgba(137,135,129,0.5)';
-    hctx.font = '11px system-ui, sans-serif';
+    hctx.font = `11px ${cgsFont()}`;
     hctx.lineWidth = 1;
 
     // x ticks (temp)
@@ -288,7 +291,7 @@ humidity throttles. So the faster you run and the muggier it is, the further the
       hctx.save();
       hctx.translate((p[0]+q[0])/2, (p[1]+q[1])/2);
       hctx.rotate(ang);
-      hctx.font = 'bold 12px system-ui, sans-serif';
+      hctx.font = `bold 12px ${cgsFont()}`;
       hctx.textAlign = 'center'; hctx.textBaseline = 'middle';
       const txt = L + '°';
       hctx.lineWidth = 4; hctx.strokeStyle = 'rgba(255,255,255,0.92)'; hctx.lineJoin = 'round';
@@ -336,7 +339,7 @@ humidity throttles. So the faster you run and the muggier it is, the further the
     hctx.beginPath(); hctx.arc(x,y,13,0,2*Math.PI); hctx.fillStyle='#ffffff'; hctx.fill();
     hctx.beginPath(); hctx.arc(x,y,10,0,2*Math.PI); hctx.fillStyle='#0b0b0b'; hctx.fill();
     hctx.beginPath(); hctx.arc(x,y,4,0,2*Math.PI); hctx.fillStyle='#ffffff'; hctx.fill();
-    hctx.font = 'bold 16px system-ui, sans-serif';
+    hctx.font = `bold 16px ${cgsFont()}`;
     hctx.textAlign = x > padL+plotW*0.75 ? 'right' : 'left';
     hctx.textBaseline = y < padT+24 ? 'top' : 'bottom';
     const dx = hctx.textAlign === 'right' ? -14 : 14;
@@ -384,6 +387,7 @@ humidity throttles. So the faster you run and the muggier it is, the further the
   document.getElementById('airflow').addEventListener('change', render);
 
   render();
+  document.fonts.ready.then(render);  // redraw once the kit font has loaded
 })();
 </script>
 
