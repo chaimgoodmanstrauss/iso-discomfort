@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iso-discomfort chart</title>
+<!-- og:begin (link previews; written by claude-code-sessions/og-tags.py, edit there) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chaim Goodman-Strauss">
+<meta property="og:title" content="Iso-Discomfort Surfaces">
+<meta property="og:description" content="Ugh, how uncomfortable was that humid summer run?">
+<meta property="og:url" content="https://chaimgoodmanstrauss.com/iso_discomfort">
+<meta property="og:image" content="https://chaimgoodmanstrauss.com/icons/contour.jpg?v=c582e6d3">
+<meta property="og:image:alt" content="Iso-Discomfort Surfaces">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="Ugh, how uncomfortable was that humid summer run?">
+<!-- og:end -->
 <link rel="stylesheet" href="https://chaimgoodmanstrauss.com/cgs-ui.css?v=2026120811">
 <style>
   :root{
@@ -77,7 +88,7 @@
 <div class="about">
 <h2>What the chart shows</h2>
 <p>Across: air temperature (50&ndash;100&deg;F). Up: relative humidity (30&ndash;95%).
-Colour and the labelled isotherms: how hot it <i>feels</i> to a runner at the pace
+Color and the labeled isotherms: how hot it <i>feels</i> to a runner at the pace
 on the slider, in still air. The &ldquo;now&rdquo; dot is the current temperature and
 humidity in New York City (from Open-Meteo); if it falls outside the box it sits
 clamped at the edge.</p>
@@ -100,7 +111,7 @@ humidity throttles. So the faster you run and the muggier it is, the further the
 
 <h2>How it&rsquo;s computed</h2>
 <ul>
-<li><b>Base &ldquo;feels like&rdquo;</b> (Steadman / Australian BOM): <code>AT = T + 0.33&middot;e &minus; 0.70&middot;v &minus; 4.0</code> (&deg;C), <code>e</code> = vapour pressure from T and RH, <code>v</code> = wind in m/s (0, plus the runner&rsquo;s speed if the checkbox is on).</li>
+<li><b>Base &ldquo;feels like&rdquo;</b> (Steadman / Australian BOM): <code>AT = T + 0.33&middot;e &minus; 0.70&middot;v &minus; 4.0</code> (&deg;C), <code>e</code> = vapor pressure from T and RH, <code>v</code> = wind in m/s (0, plus the runner&rsquo;s speed if the checkbox is on).</li>
 <li><b>Pace &rarr; watts</b> (ACSM running equation, level ground): speed = 1&nbsp;mi / pace; VO<sub>2</sub> = 0.2&middot;speed(m/min) + 3.5 mL&middot;kg&#8315;&sup1;&middot;min&#8315;&sup1;; METs = VO<sub>2</sub>/3.5; watts = METs &times; 3.5 &times; 72.6&nbsp;kg &divide; 200 &times; 69.78.</li>
 <li><b>Exertion offset:</b> <code>&Delta;AT = k &times; (0.35 + 0.65&middot;RH/100) &times; 1/(1 + 0.06&middot;v<sub>mph</sub>)</code>&nbsp;&deg;F, with <code>k = max(0, (watts &minus; 100)/24)</code>. The humidity factor is evaporative cooling failing as air nears saturation; the last factor is airflow partly relieving that, with diminishing returns.</li>
 </ul>
@@ -243,7 +254,7 @@ const cgsFont = () => getComputedStyle(document.documentElement).getPropertyValu
     hctx.restore();
   }
 
-  // Isotherm lines at each LEVEL (marching squares), labelled "90°" etc.
+  // Isotherm lines at each LEVEL (marching squares), labeled "90°" etc.
   function drawIsotherms(watts, windMph){
     const S = 6;
     const nx = Math.ceil(plotW/S), ny = Math.ceil(plotH/S);
